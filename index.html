@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sujith Suresh</title>
-<meta name="description" content="Sujith Suresh builds AI systems in production and the product, data and support work around them. Chennai, India.">
-<meta property="og:title" content="Sujith Suresh">
-<meta property="og:description" content="AI engineering, product, analytics and solutions work on an industrial SaaS platform used in 50+ countries.">
+<title>Sujith Suresh · AI agents in production</title>
+<meta name="description" content="Sujith Suresh builds AI agents, RAG and voice systems and takes them to production with the people who use them. Bengaluru, India. Available immediately.">
+<meta property="og:title" content="Sujith Suresh · AI agents in production">
+<meta property="og:description" content="Agents, RAG, voice agents and LLM evals, shipped on an industrial SaaS platform used in 50+ countries and in my own live products.">
 <meta property="og:image" content="https://sujithsuresh-803.github.io/assets/sujith.png">
 <link rel="icon" href="assets/sujith.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,12 @@
   <div class="wrap">
     <a class="me" href="#">
       <img src="assets/sujith.webp" alt="Sujith Suresh" width="38" height="38">
-      <span><b>Sujith Suresh</b><small>Chennai, India</small></span>
+      <span><b>Sujith Suresh</b><small>Bengaluru, India</small></span>
     </a>
     <nav aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#builds" class="hide-sm">Builds</a>
+      <a href="#builds">Builds</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#work" class="hide-sm">Work</a>
       <a href="#about" class="hide-sm">About</a>
       <a href="mailto:sujithsuresh803@gmail.com">Contact</a>
       <button class="theme-btn" type="button" id="theme" aria-label="Toggle colour theme">Theme</button>
@@ -38,30 +39,149 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="led live" aria-hidden="true"></span>3 years · industrial IoT SaaS · 50+ countries</span>
-      <h1 style="margin-top:22px">I take messy operational problems and <em>ship the system</em> that fixes them.</h1>
-      <p class="lede">At Buckman I work on Ackumen, a platform that remotely monitors cooling towers, boilers and paper machines for customers worldwide. I build the AI agents that triage its alarms, ship the product features customers ask for, analyse the data behind both, and sit with the people who use them.</p>
+      <span class="eyebrow"><span class="led live" aria-hidden="true"></span>3+ years · AI agents · industrial IoT SaaS · 50+ countries</span>
+      <h1 style="margin-top:22px">I build AI agents and <em>take them to production</em> with the people who use them.</h1>
+      <p class="lede">At Buckman I turned manual operations work on Ackumen, a platform that remotely monitors cooling towers, boilers and paper machines worldwide, into AI agents that run every day. Outside work I build and launch my own agent products: guarded RAG, multi-agent pipelines, agent memory and a voice agent, each shipped behind its own evals.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="#builds">See the builds</a>
+        <a class="btn" href="mailto:sujithsuresh803@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/sujithsuresh-803" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <span class="status"><span class="led ok" aria-hidden="true"></span>Open to Forward Deployed, AI Engineer and Solutions roles · available to join immediately</span>
 
       <div class="readout" role="list" aria-label="Proof points">
         <div role="listitem">
           <span class="k"><span class="led" aria-hidden="true"></span>Agent in production</span>
-          <span class="v">200–300</span>
-          <span class="d">alarms triaged a day by an MCP-orchestrated agent, at 90–95% accuracy</span>
+          <span class="v">200+</span>
+          <span class="d">critical alarms triaged a day by an MCP agent, at 90–95% accuracy</span>
         </div>
         <div role="listitem">
-          <span class="k"><span class="led" aria-hidden="true"></span>Eval loop</span>
-          <span class="v">28% → 9%</span>
-          <span class="d">hallucination rate after a weekly evaluation programme I run</span>
+          <span class="k"><span class="led" aria-hidden="true"></span>Multi-agent</span>
+          <span class="v">100+</span>
+          <span class="d">industrial sites whose monthly reports a multi-agent system writes</span>
         </div>
         <div role="listitem">
-          <span class="k"><span class="led" aria-hidden="true"></span>Reach</span>
-          <span class="v">50+</span>
-          <span class="d">countries using features I took from discovery to launch</span>
+          <span class="k"><span class="led" aria-hidden="true"></span>Customer-facing</span>
+          <span class="v">92%</span>
+          <span class="d">of 1,300 customer issues resolved at first contact, across every region</span>
         </div>
         <div role="listitem">
-          <span class="k"><span class="led" aria-hidden="true"></span>Support load</span>
-          <span class="v">~50%</span>
-          <span class="d">fewer tickets per associate after analysing 3,000 of them</span>
+          <span class="k"><span class="led" aria-hidden="true"></span>Saved</span>
+          <span class="v">$200K</span>
+          <span class="d">a year by moving CRM and pricing off Dynamics onto one platform</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="builds">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Five builds I'd show first</h2>
+        <p>Built solo · code public · numbers from their own tests</p>
+      </div>
+      <div class="feat">
+
+        <article class="card hero-card">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span class="tag"><span class="led live" aria-hidden="true"></span>Live · consumer product · voice agent</span>
+            <h3>cha-ai</h3>
+            <p>A consumer LLM chat in 5 languages that only ships through its own eval harness: 8 rule-based checks, red-team cases and almost 500 scored calls over 8 rounds. It includes a live voice call with Pandit-ji, which I also rebuilt in Pipecat and LiveKit to compare latency and barge-in.</p>
+            <div class="chips"><span>Llama 3.3 70B</span><span>Workers AI</span><span>D1</span><span>Silero VAD</span><span>smart-turn</span><span>Whisper / nova-3 ASR</span><span>Pipecat</span><span>LiveKit</span><span>Eval harness</span></div>
+            <div class="links">
+              <a href="https://cha-ai.online" target="_blank" rel="noopener">Try it live ↗</a>
+              <a href="https://github.com/sujithsuresh-803/cha-ai#how-quality-was-measured" target="_blank" rel="noopener">How quality was measured ↗</a>
+            </div>
+          </div>
+          <div class="side">
+            <span class="num">Prompt-injection leaks <b>5 of 5 → 0</b></span>
+            <span class="num"><b>180+</b> real AI conversations, every call traced</span>
+            <ul>
+              <li>Voice loop: voice detection in the browser, audio turn detection, speech-to-text, LLM, then speech back</li>
+              <li>Crisis messages routed to real helplines</li>
+              <li>Same voice call built three ways to see where the latency goes</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <span class="tag"><span class="led" aria-hidden="true"></span>RAG · security · multi-tenant</span>
+          <h3>Bastion</h3>
+          <p>A guarded RAG copilot set up per customer deployment. Hybrid pgvector search with access control enforced by Postgres row-level security, plus guardrails for prompt injection, poisoned documents, PII, ungrounded answers and prompt leaks.</p>
+          <span class="num"><b>0 of 31</b> red-team attacks succeed · <b>27/27</b> golden answers · CI eval gate</span>
+          <div class="chips"><span>Python</span><span>pgvector</span><span>bge embeddings</span><span>cross-encoder</span><span>FastAPI</span><span>Claude</span></div>
+          <div class="links"><a href="https://github.com/sujithsuresh-803/bastion" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="card wide">
+          <span class="tag"><span class="led" aria-hidden="true"></span>Multi-agent · queues · reliability</span>
+          <h3>ticketrelay</h3>
+          <p>An event-driven multi-agent support pipeline: a router, tool-using LangGraph specialists and a reviewer, each a Celery task on its own RabbitMQ queue. Idempotent steps, backoff retries, a dead-letter queue with replay and concurrent async tool calls.</p>
+          <span class="num">CI kills a worker <b>mid-step</b> on live RabbitMQ and the job finishes on another</span>
+          <div class="chips"><span>LangGraph</span><span>Celery</span><span>RabbitMQ</span><span>Redis</span><span>FastAPI</span><span>asyncio</span><span>GitHub Actions</span></div>
+          <div class="links"><a href="https://github.com/sujithsuresh-803/ticketrelay" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="card wide">
+          <span class="tag"><span class="led live" aria-hidden="true"></span>Live · MCP · B2B</span>
+          <h3>Rootline</h3>
+          <p>Turns support tickets into product work through the customer's own Claude. A remote MCP server lets Claude read tickets, label them, merge duplicates and rank bugs, feature requests and training gaps by revenue at risk. Drafts help articles and replies for human approval.</p>
+          <span class="num"><b>13</b> MCP tools · Zendesk / Freshdesk / Intercom import · PII scrubbed</span>
+          <div class="chips"><span>MCP</span><span>Claude</span><span>Cloudflare Workers</span><span>D1</span><span>JavaScript</span></div>
+          <div class="links"><a href="https://rootline.svenelle.workers.dev" target="_blank" rel="noopener">Live ↗</a></div>
+        </article>
+
+        <article class="card wide">
+          <span class="tag"><span class="led" aria-hidden="true"></span>Agentic RAG · MLOps</span>
+          <h3>RAGgraph</h3>
+          <p>An agentic RAG service: a LangGraph state graph grades the context it retrieved and re-queries when it's weak. Hybrid dense + BM25 retrieval with cross-encoder re-ranking, Prometheus metrics and Kubernetes manifests.</p>
+          <span class="num">Self-grading retrieval loop · <b>dense + BM25</b> · re-ranked</span>
+          <div class="chips"><span>Python</span><span>LangGraph</span><span>Qdrant</span><span>FastAPI</span><span>Docker</span><span>Kubernetes</span><span>Prometheus</span></div>
+          <div class="links"><a href="https://github.com/sujithsuresh-803/raggraph" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+      </div>
+      <p style="margin:18px 0 0;color:var(--muted);font:400 13px/1.5 var(--mono)">More on <a href="https://github.com/sujithsuresh-803" target="_blank" rel="noopener" style="color:var(--accent)">GitHub ↗</a>: Recall (agent memory), Tripwire (LLM security gateway), plantwatch (PyTorch + Kubernetes), Deal Hunter, OntoGraph.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills &amp; stack</h2>
+        <p>Highlighted = used in production or in a live product</p>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>Agents &amp; LLMs</h3>
+          <p>Tool-using agents, orchestration and the guardrails around them.</p>
+          <div class="chips"><span class="hot">MCP (FastMCP)</span><span class="hot">Azure OpenAI</span><span class="hot">Multi-agent orchestration</span><span>LangGraph</span><span>LangChain</span><span>PydanticAI</span><span>OpenAI Agents SDK</span><span>Tool / function calling</span><span>Structured outputs</span><span>Agent memory</span><span class="hot">Claude</span><span>Gemini</span><span class="hot">Llama</span></div>
+        </div>
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>RAG &amp; data</h3>
+          <p>Retrieval that's measured, not guessed.</p>
+          <div class="chips"><span>Hybrid dense + BM25</span><span>Cross-encoder re-ranking</span><span>Embeddings</span><span>pgvector + RLS</span><span>Qdrant</span><span>LlamaIndex</span><span class="hot">OCR document processing</span><span class="hot">SQL</span><span>PostgreSQL</span><span>Redis</span><span class="hot">Power BI</span></div>
+        </div>
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>Voice agents</h3>
+          <p>The full real-time loop, built three ways.</p>
+          <div class="chips"><span class="hot">VAD (Silero)</span><span class="hot">Turn detection</span><span class="hot">ASR (Whisper, nova-3)</span><span>TTS</span><span>Pipecat</span><span>LiveKit Agents</span><span>Barge-in</span><span>Voice-to-voice latency</span></div>
+        </div>
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>Evals &amp; safety</h3>
+          <p>Nothing ships without a test it has to pass.</p>
+          <div class="chips"><span class="hot">LLM evaluation</span><span class="hot">Failure analysis</span><span>Red-team testing</span><span>Prompt-injection defence</span><span>PII redaction</span><span>Grounding checks</span><span>CI eval gates</span><span>LLM tracing</span></div>
+        </div>
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>Engineering &amp; cloud</h3>
+          <p>From a script to a service that survives failure.</p>
+          <div class="chips"><span class="hot">Python</span><span class="hot">REST APIs</span><span>FastAPI</span><span>JavaScript</span><span class="hot">Azure (Logic Apps, Functions, ML Studio)</span><span>AWS S3</span><span>Cloudflare Workers</span><span>Docker</span><span>Kubernetes</span><span>Celery / RabbitMQ</span><span>GitHub Actions</span><span>Git</span></div>
+        </div>
+        <div class="skill">
+          <h3><span class="led" aria-hidden="true"></span>Customer &amp; product</h3>
+          <p>The forward-deployed half of the job.</p>
+          <div class="chips"><span class="hot">Discovery</span><span class="hot">Process mapping</span><span class="hot">Requirements &amp; UAT</span><span class="hot">Root cause analysis</span><span class="hot">Customer training</span><span>Stakeholder management</span><span>APAC · EMEA · NA · LATAM</span><span>Jira</span></div>
         </div>
       </div>
     </div>
@@ -70,7 +190,7 @@
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Pick the lens you're hiring for</h2>
+        <h2>The work, by the role you're hiring for</h2>
         <p>Same work, four angles</p>
       </div>
       <div class="doors">
@@ -80,6 +200,13 @@
           <p>An agentic alarm-triage system orchestrated over MCP, an LLM report pipeline for 100+ sites, and the eval loop that keeps them honest.</p>
           <ul><li>MCP</li><li>LangGraph</li><li>RAG</li><li>LLM evals</li></ul>
           <span class="go">See the AI work</span>
+        </a>
+        <a class="door" href="portfolio_solutions_sujith.html">
+          <span class="tag"><span class="led" aria-hidden="true"></span>Forward Deployed &amp; Solutions</span>
+          <h3>The bridge between the customer and the system</h3>
+          <p>Incident triage down to the device shell, an L1-triage engine at 100% RCA accuracy, and the training that 120+ associates learned the platform from.</p>
+          <ul><li>Root cause</li><li>APIs &amp; SQL</li><li>Linux / SSH</li><li>Enablement</li></ul>
+          <span class="go">See the solutions work</span>
         </a>
         <a class="door" href="portfolio_product_sujith.html">
           <span class="tag"><span class="led" aria-hidden="true"></span>Product</span>
@@ -95,42 +222,6 @@
           <ul><li>Power BI (RLS)</li><li>SQL</li><li>Segmentation</li><li>Alerting</li></ul>
           <span class="go">See the analytics work</span>
         </a>
-        <a class="door" href="portfolio_solutions_sujith.html">
-          <span class="tag"><span class="led" aria-hidden="true"></span>Solutions &amp; Support</span>
-          <h3>The bridge between the customer and the system</h3>
-          <p>Incident triage down to the device shell, an L1-triage engine at 100% RCA accuracy, and the training that 120+ associates learned the platform from.</p>
-          <ul><li>Root cause</li><li>APIs &amp; SQL</li><li>Linux / SSH</li><li>Enablement</li></ul>
-          <span class="go">See the solutions work</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="builds">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Things I've built on my own</h2>
-        <p>All public</p>
-      </div>
-      <div class="rows">
-        <a class="row" href="https://github.com/sujithsuresh-803/raggraph" target="_blank" rel="noopener">
-          <b>RAGgraph</b><span>Agentic RAG microservice: LangGraph state graph, hybrid retrieval with re-ranking, Qdrant, Prometheus, Kubernetes.</span><em>GitHub ↗</em>
-        </a>
-        <a class="row" href="https://deal-hunter-mcp.streamlit.app/" target="_blank" rel="noopener">
-          <b>Deal Hunter</b><span>An LLM orchestrating tools over MCP to find a product's real price after coupons and card offers.</span><em>Live ↗</em>
-        </a>
-        <a class="row" href="https://github.com/sujithsuresh-803/ontograph" target="_blank" rel="noopener">
-          <b>OntoGraph</b><span>GraphRAG over an Order-to-Cash knowledge graph — every answer traces back to a triple.</span><em>GitHub ↗</em>
-        </a>
-        <a class="row" href="https://nova-7iqn.vercel.app" target="_blank" rel="noopener">
-          <b>Nova</b><span>A goal-setting coach for musicians, shipped as a PWA and native iOS/Android app, with a full PM case study.</span><em>Live ↗</em>
-        </a>
-        <a class="row" href="https://github.com/sujithsuresh-803/vast-ad-inspector" target="_blank" rel="noopener">
-          <b>VAST Ad-Tag Inspector</b><span>Reviews video ad tags against ad-serving best practice and writes the fix in plain English.</span><em>GitHub ↗</em>
-        </a>
-        <a class="row" href="https://github.com/sujithsuresh-803/splunk-ops-analytics" target="_blank" rel="noopener">
-          <b>Splunk Ops Analytics</b><span>SPL queries and a dashboard that surface error spikes, latency percentiles and failing endpoints.</span><em>GitHub ↗</em>
-        </a>
       </div>
     </div>
   </section>
@@ -140,13 +231,13 @@
       <img src="assets/sujith.webp" alt="Portrait of Sujith Suresh" width="180" height="180" loading="lazy">
       <div>
         <h2 style="margin-bottom:16px">About</h2>
-        <p>I trained as a mechanical engineer, which is probably why I like systems that have to work in the physical world. I started in computer vision at Bosch, moved into data at Amazon, and for the last three years I've been at Buckman — first supporting the Ackumen platform, then building the AI and product features it runs on.</p>
-        <p>The thread through all of it: I enjoy talking to the people with the problem, working out what they actually need, and then building the thing myself. Outside work it's football, and theatre — I was president of my college theatre club.</p>
+        <p>I trained as a mechanical engineer, which is probably why I like systems that have to work in the physical world. I started in computer vision at Bosch, moved into data at Amazon, then spent 2024 to 2026 at Buckman, first supporting the Ackumen platform, then building the AI agents and product features it runs on.</p>
+        <p>The thread through all of it: I like sitting with the people who have the problem, working out what they actually need, and then building the thing myself. Outside work it's football, and theatre. I was president of my college theatre club.</p>
         <dl class="facts">
-          <div><dt>Now</dt><dd>Digital Innovation Engineer, Buckman</dd></div>
+          <div><dt>Most recent</dt><dd>Digital Innovation Engineer – Product Development, Buckman</dd></div>
           <div><dt>Before</dt><dd>Amazon (Business Analyst intern) · Bosch (CV intern)</dd></div>
           <div><dt>Education</dt><dd>B.Tech Mechanical, Amrita · CGPA 8.46</dd></div>
-          <div><dt>Open to</dt><dd>Chennai · Bengaluru · Hyderabad · Remote</dd></div>
+          <div><dt>Availability</dt><dd>Immediate · Bengaluru, hybrid, on-site or remote · shifts OK</dd></div>
         </dl>
       </div>
     </div>
@@ -157,7 +248,7 @@
   <div class="wrap">
     <h2>Let's talk</h2>
     <a href="mailto:sujithsuresh803@gmail.com">sujithsuresh803@gmail.com</a>
-    <a href="https://www.linkedin.com/in/sujith-suresh-6961b621a" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://www.linkedin.com/in/sujith-suresh-engineer" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="https://github.com/sujithsuresh-803" target="_blank" rel="noopener">GitHub ↗</a>
     <small>© 2026 Sujith Suresh</small>
   </div>
@@ -169,7 +260,7 @@
     function current() {
       var t = root.getAttribute("data-theme");
       if (t) return t;
-      return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      return "light";
     }
     function label() { b.textContent = current() === "dark" ? "Light" : "Dark"; }
     label();

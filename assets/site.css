@@ -3,19 +3,20 @@
    borrowed from status LEDs on the industrial controllers this work grew out of. */
 
 :root {
-  --bg: #f3f5f4;
+  /* blue + white, matched to the Svenelle palette (13 Dec 2026) */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eaeeec;
-  --line: #d9dfdc;
-  --ink: #12161b;
-  --ink-2: #39424c;
-  --muted: #5d6772;
-  --accent: #b5650f;          /* amber, text-safe on light */
-  --led: #f0a234;             /* amber, indicator dots */
-  --led-glow: rgba(240, 162, 52, .35);
-  --ok: #2f8f5b;
-  --shadow: 0 1px 2px rgba(18, 22, 27, .05), 0 6px 20px rgba(18, 22, 27, .05);
-  --radius: 10px;
+  --surface-2: #f2f6ff;        /* blue-50 */
+  --line: #e1e8f5;
+  --ink: #0b1a33;
+  --ink-2: #3a4a66;
+  --muted: #5d6b85;
+  --accent: #1d4ed8;           /* blue-700 */
+  --led: #3b82f6;              /* blue-500 */
+  --led-glow: rgba(59, 130, 246, .28);
+  --ok: #0f7a4a;
+  --shadow: 0 1px 2px rgba(11, 26, 51, .06), 0 8px 24px rgba(29, 78, 216, .08);
+  --radius: 12px;
   --max: 1080px;
   --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -23,34 +24,18 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1114;
-    --surface: #151a1f;
-    --surface-2: #1b2128;
-    --line: #262e36;
-    --ink: #e8ecef;
-    --ink-2: #c3cad1;
-    --muted: #94a0ab;
-    --accent: #f2aa45;
-    --led: #f2aa45;
-    --led-glow: rgba(242, 170, 69, .4);
-    --ok: #4cc283;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
-    color-scheme: dark;
-  }
-}
+/* dark is opt-in via the toggle: deep navy, same blues */
 :root[data-theme="dark"] {
-  --bg: #0e1114;
-  --surface: #151a1f;
-  --surface-2: #1b2128;
-  --line: #262e36;
-  --ink: #e8ecef;
-  --ink-2: #c3cad1;
-  --muted: #94a0ab;
-  --accent: #f2aa45;
-  --led: #f2aa45;
-  --led-glow: rgba(242, 170, 69, .4);
+  --bg: #071433;
+  --surface: #0b2a6b;
+  --surface-2: #12318a;
+  --line: #1d3f99;
+  --ink: #f2f6ff;
+  --ink-2: #c7d8fe;
+  --muted: #93b4fb;
+  --accent: #93b4fb;
+  --led: #3b82f6;
+  --led-glow: rgba(59, 130, 246, .4);
   --ok: #4cc283;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
   color-scheme: dark;
@@ -247,3 +232,72 @@ a.row:hover b { color: var(--accent); }
   .readout div { border-left: 0 !important; border-top: 1px solid var(--line); }
   .readout div:first-child { border-top: 0; }
 }
+
+/* ---------- v2 (13 Dec 2026): status badge, CTA buttons, featured builds, skills ---------- */
+.status {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+  font: 500 13px/1 var(--mono); color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px 9px 12px;
+}
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font: 500 14px/1 var(--mono); padding: 12px 16px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  transition: border-color .18s ease, background .18s ease;
+}
+.btn:hover { border-color: var(--led); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+.feat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.card {
+  grid-column: span 2; display: flex; flex-direction: column; gap: 12px; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card.wide { grid-column: span 3; }
+.card.hero-card { grid-column: span 6; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+.card:hover { border-color: var(--led); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
+.card .tag { display: flex; align-items: center; gap: 9px; font: 500 11px/1 var(--mono);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.card h3 { font-size: 22px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card .num { font: 800 15px/1.4 var(--display); font-stretch: 108%; color: var(--ink); }
+.card .num b { color: var(--accent); }
+.card .links { margin-top: auto; padding-top: 6px; display: flex; gap: 16px; flex-wrap: wrap; }
+.card .links a { font: 500 13px/1 var(--mono); color: var(--accent); text-decoration: none; }
+.card .links a:hover { text-decoration: underline; }
+.card .side { display: flex; flex-direction: column; gap: 12px; justify-content: center;
+  padding-left: 28px; border-left: 1px solid var(--line); }
+.card .side ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.card .side li { margin: 4px 0; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.skill { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.skill h3 { font-size: 17px; display: flex; align-items: center; gap: 10px; }
+.skill p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.skill .chips span.hot { background: color-mix(in srgb, var(--led) 22%, var(--surface-2)); color: var(--ink); }
+
+@media (max-width: 880px) {
+  .card, .card.wide { grid-column: span 3; }
+  .card.hero-card { grid-template-columns: 1fr; }
+  .card .side { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+}
+@media (max-width: 620px) {
+  .feat { grid-template-columns: 1fr; }
+  .card, .card.wide, .card.hero-card { grid-column: auto; }
+}
+
+/* ---------- blue theme touches (13 Dec 2026) ---------- */
+.hero { background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%); padding-bottom: 8px; }
+.btn { border-radius: 999px; }
+.btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; box-shadow: 0 6px 18px rgba(29, 78, 216, .25); }
+.btn.primary:hover { background: #12318a; border-color: #12318a; }
+.skill .chips span.hot { background: #dfe9ff; color: #0b2a6b; }
+:root[data-theme="dark"] .skill .chips span.hot { background: #1d4ed8; color: #fff; }
+.foot { background: #0b2a6b; color: #e8efff; border-top: 0; }
+.foot h2, .foot a { color: #fff; }
+.foot a:hover { color: #93b4fb; }
+.foot small { color: #93b4fb; }
